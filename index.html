@@ -3,65 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Codes - Genshin Impact & More</title>
+    <title>Hoyoverse Redeem Code</title>
+
+    <link rel="icon" type="image/png" href="https://cdn2.steamgriddb.com/icon/5a1434df03dd6a92adda40a337914256/32/256x256.png">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* ========================================
-           GAME CODES BOT - GOLD & PINK THEME
-           WITH DARK MODE SUPPORT
-           ======================================== */
-
-        /* ----- LIGHT MODE VARIABLES (Default) ----- */
         :root {
-            /* Gold Colors */
-            --gold-primary: #D4AF37;
-            --gold-light: #F5E7B2;
-            --gold-dark: #B8860B;
-            --gold-soft: #F8F0E5;
-            
-            /* Pink Colors */
-            --pink-primary: #FF69B4;
-            --pink-dark: #DB2777;
-            --pink-light: #FBCFE8;
-            --pink-soft: #FDF2F8;
-            --pink-pastel: #FFE4EC;
-            
-            /* Base Colors - Light Mode */
-            --bg-primary: linear-gradient(135deg, #FFF5F5 0%, #FFF9F0 100%);
-            --bg-secondary: #FFFFFF;
-            --text-primary: #343A40;
-            --text-secondary: #6C757D;
-            --card-bg: #FFFFFF;
-            --border-color: #FBCFE8;
-            --shadow: 0 5px 20px rgba(0,0,0,0.08);
-            --shadow-hover: 0 10px 30px rgba(255, 105, 180, 0.15);
-            --code-bg: linear-gradient(135deg, #f8f9fa, #fff);
-            --rewards-bg: #FDF2F8;
-            
-            /* Shadows */
-            --shadow-sm: 0 2px 10px rgba(0,0,0,0.05);
-            --shadow-md: 0 5px 20px rgba(0,0,0,0.08);
-            --shadow-lg: 0 10px 30px rgba(219, 39, 119, 0.15);
-            --shadow-pink: 0 10px 30px rgba(255, 105, 180, 0.15);
-            --transition: all 0.3s ease;
-        }
-
-        /* ----- DARK MODE VARIABLES ----- */
-        body.dark-mode {
             --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
             --bg-secondary: #0f0f1a;
             --text-primary: #E4E4E7;
             --text-secondary: #A1A1AA;
             --card-bg: #1E1E2E;
             --border-color: #FF69B4;
-            --shadow: 0 5px 20px rgba(0,0,0,0.3);
+            --shadow: 0 5px 20px rgba(0,0,0,0.4);
             --shadow-hover: 0 10px 30px rgba(255, 105, 180, 0.25);
             --code-bg: linear-gradient(135deg, #2a2a3e, #1a1a2e);
             --rewards-bg: #2a2a3e;
+            
+            /* Gold & Pink accents */
+            --gold-primary: #D4AF37;
+            --gold-light: #F5E7B2;
+            --gold-dark: #B8860B;
+            --gold-soft: #2a2a2e;
+            
+            --pink-primary: #FF69B4;
+            --pink-dark: #DB2777;
+            --pink-light: #4a1a2e;
+            --pink-soft: #2a1a2a;
+            --pink-pastel: #4a2a3a;
+            
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.4);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.5);
+            --shadow-lg: 0 10px 30px rgba(219, 39, 119, 0.2);
+            --shadow-pink: 0 10px 30px rgba(255, 105, 180, 0.2);
+            --transition: all 0.3s ease;
         }
 
-        /* ----- BASE STYLES ----- */
+        /* Base styles – dark only */
         * {
             margin: 0;
             padding: 0;
@@ -73,7 +52,6 @@
             background: var(--bg-primary);
             color: var(--text-primary);
             min-height: 100vh;
-            position: relative;
             transition: var(--transition);
         }
 
@@ -84,7 +62,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(circle at 20% 80%, rgba(255,105,180,0.05) 0%, transparent 50%);
+            background: radial-gradient(circle at 20% 80%, rgba(255,105,180,0.08) 0%, transparent 50%);
             pointer-events: none;
             z-index: -1;
         }
@@ -95,7 +73,6 @@
             color: var(--text-primary);
         }
 
-        /* Gradient Text Utilities */
         .text-gold {
             background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
             -webkit-background-clip: text;
@@ -126,43 +103,19 @@
             border: 3px solid var(--bg-secondary);
         }
 
-        /* Container */
         .container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
         }
 
-        /* ----- DARK MODE TOGGLE ----- */
+        /* ----- DARK MODE TOGGLE – removed, only dark ----- */
+        /* keep the button hidden, but we keep the slot for compatibility */
         .dark-mode-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
+            display: none;
         }
 
-        .dark-mode-btn {
-            background: var(--card-bg);
-            border: 2px solid var(--pink-primary);
-            color: var(--pink-primary);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.3rem;
-            transition: var(--transition);
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .dark-mode-btn:hover {
-            transform: scale(1.1);
-            box-shadow: var(--shadow-pink);
-        }
-
-        /* ----- HEADER SECTION ----- */
+        /* ----- HEADER ----- */
         .header {
             text-align: center;
             padding: 60px 20px 40px;
@@ -246,7 +199,7 @@
             background: none;
         }
 
-        /* ----- CONTROLS & BUTTONS ----- */
+        /* ----- CONTROLS ----- */
         .controls {
             text-align: center;
             margin-bottom: 40px;
@@ -274,7 +227,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
             transition: left 0.5s ease;
         }
 
@@ -302,14 +255,12 @@
             margin-top: 20px;
         }
 
-        /* Tablet: 2 columns */
         @media (max-width: 992px) {
             .codes-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        /* Mobile: 1 column */
         @media (max-width: 576px) {
             .codes-grid {
                 grid-template-columns: 1fr;
@@ -332,38 +283,24 @@
             box-shadow: var(--shadow-hover);
         }
 
-        /* Updated Card Header with 3-column layout */
         .card-header {
-            background: linear-gradient(135deg, rgba(255,105,180,0.05), rgba(212,175,55,0.05));
+            background: linear-gradient(135deg, rgba(255,105,180,0.08), rgba(212,175,55,0.08));
             padding: 15px 20px;
             border-bottom: 2px solid var(--border-color);
-            position: relative;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 15px;
         }
 
-        .header-left {
-            flex-shrink: 0;
-        }
+        .header-left { flex-shrink: 0; }
+        .header-center { flex: 1; text-align: center; }
+        .header-right { flex-shrink: 0; }
 
-        .header-center {
-            flex: 1;
-            text-align: center;
-        }
-
-        .header-right {
-            flex-shrink: 0;
-        }
-
-        .game-icon {
-            font-size: 2rem;
-            line-height: 1;
-        }
+        .game-icon { font-size: 2rem; line-height: 1; }
 
         .code-value {
-            background: rgba(0,0,0,0.03);
+            background: rgba(255,255,255,0.05);
             padding: 8px 15px;
             border-radius: 10px;
             font-family: 'Courier New', monospace;
@@ -372,10 +309,6 @@
             border: 1px solid var(--border-color);
             display: inline-block;
             margin: 0;
-        }
-
-        body.dark-mode .code-value {
-            background: rgba(255,255,255,0.05);
         }
 
         .code-value i {
@@ -396,7 +329,6 @@
             white-space: nowrap;
         }
 
-        /* Button Group */
         .button-group {
             display: flex;
             gap: 10px;
@@ -434,7 +366,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
             transition: left 0.5s ease;
         }
 
@@ -492,21 +424,16 @@
             opacity: 0.6;
         }
 
-        /* ----- STATS SECTION ----- */
+        /* ----- STATS ----- */
         .stats {
-            background: linear-gradient(135deg, var(--pink-light), var(--gold-light));
+            background: linear-gradient(135deg, rgba(255,105,180,0.15), rgba(212,175,55,0.15));
             border-radius: 20px;
             padding: 20px;
             margin-top: 40px;
             text-align: center;
-            color: var(--gray-dark);
+            color: var(--text-primary);
             font-weight: 500;
             box-shadow: var(--shadow-sm);
-        }
-
-        body.dark-mode .stats {
-            background: linear-gradient(135deg, rgba(255,105,180,0.2), rgba(212,175,55,0.2));
-            color: var(--text-primary);
         }
 
         .stats i {
@@ -517,7 +444,7 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* ----- LOADING & ERROR STATES ----- */
+        /* ----- LOADING / ERROR ----- */
         .loading-container {
             text-align: center;
             padding: 80px 20px;
@@ -631,7 +558,7 @@
             }
         }
 
-        /* ----- RESPONSIVE DESIGN ----- */
+        /* ----- RESPONSIVE ----- */
         @media (max-width: 992px) {
             .header h1 { font-size: 2.5rem; }
             .codes-grid { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); }
@@ -642,10 +569,8 @@
             .header { padding: 40px 15px 30px; }
             .header h1 { font-size: 2rem; }
             .header p { font-size: 1rem; }
-            
             .game-btn { padding: 8px 20px; font-size: 0.9rem; }
             .refresh-btn { padding: 12px 25px; }
-            
             .codes-grid { grid-template-columns: 1fr; gap: 20px; }
         }
 
@@ -653,40 +578,26 @@
             .header h1 { font-size: 1.8rem; }
             .game-selector { gap: 10px; }
             .game-btn { padding: 6px 15px; font-size: 0.8rem; }
-            
-            /* Stack header on mobile */
             .card-header {
                 flex-direction: column;
                 text-align: center;
                 gap: 10px;
             }
-            
-            .header-center {
-                width: 100%;
-            }
-            
+            .header-center { width: 100%; }
             .code-value {
                 width: 100%;
                 font-size: 0.85rem;
                 word-break: break-all;
             }
-            
             .button-group {
                 flex-direction: column;
             }
-            
             .rewards-list { font-size: 0.8rem; }
         }
     </style>
 </head>
 <body>
-    <!-- Dark Mode Toggle -->
-    <div class="dark-mode-toggle">
-        <button class="dark-mode-btn" onclick="toggleDarkMode()">
-            <i class="fas fa-moon"></i>
-        </button>
-    </div>
-
+    <!-- Dark mode toggle removed – always dark -->
     <div class="container">
         <div class="header">
             <div class="header-decoration"></div>
@@ -724,27 +635,7 @@
         let currentGame = 'genshin';
         let currentCodes = [];
 
-        // Dark Mode Toggle
-        function toggleDarkMode() {
-            document.body.classList.toggle('dark-mode');
-            const btn = document.querySelector('.dark-mode-btn i');
-            if (document.body.classList.contains('dark-mode')) {
-                btn.className = 'fas fa-sun';
-                localStorage.setItem('darkMode', 'enabled');
-            } else {
-                btn.className = 'fas fa-moon';
-                localStorage.setItem('darkMode', 'disabled');
-            }
-        }
-
-        // Load dark mode preference
-        function loadDarkModePreference() {
-            const darkMode = localStorage.getItem('darkMode');
-            if (darkMode === 'enabled') {
-                document.body.classList.add('dark-mode');
-                document.querySelector('.dark-mode-btn i').className = 'fas fa-sun';
-            }
-        }
+        // No dark mode toggle – always dark
 
         // Load available games
         async function loadGames() {
@@ -779,7 +670,6 @@
             currentGame = gameId;
             currentCodes = [];
             
-            // Update active button
             document.querySelectorAll('.game-btn').forEach(btn => {
                 btn.classList.remove('active');
                 if (btn.textContent.includes(availableGames.find(g => g.id === gameId)?.name || '')) {
@@ -837,12 +727,10 @@
             }
         }
 
-        // Generate redeem link URL for Genshin codes
         function getRedeemLink(code) {
             return `https://genshin.hoyoverse.com/en/gift?code=${code}`;
         }
 
-        // Display codes in cards with 3-column header layout
         function displayCodes(gameData) {
             const contentDiv = document.getElementById('content');
             contentDiv.innerHTML = '';
@@ -852,7 +740,6 @@
                 card.className = 'code-card';
                 card.style.animationDelay = `${index * 0.05}s`;
                 
-                // Format rewards
                 let rewardsHtml = '';
                 if (code.rewards && code.rewards.trim() !== '') {
                     let rewardText = code.rewards.replace(/;/g, '<br>');
@@ -946,13 +833,11 @@
             fetchCodes();
         }
 
-        // Initialize
+        // Initialize – no dark mode toggle
         async function init() {
-            loadDarkModePreference();
             await loadGames();
             await fetchCodes();
             
-            // Auto-refresh every 5 minutes
             setInterval(() => {
                 if (document.visibilityState === 'visible') {
                     fetchCodes();

@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoyoverse Redeem Code</title>
-
+    <title>Game Codes · Dark Mode</title>
     <link rel="icon" type="image/png" href="https://cdn2.steamgriddb.com/icon/5a1434df03dd6a92adda40a337914256/32/256x256.png">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -20,27 +19,15 @@
             --shadow-hover: 0 10px 30px rgba(255, 105, 180, 0.25);
             --code-bg: linear-gradient(135deg, #2a2a3e, #1a1a2e);
             --rewards-bg: #2a2a3e;
-            
-            /* Gold & Pink accents */
             --gold-primary: #D4AF37;
-            --gold-light: #F5E7B2;
             --gold-dark: #B8860B;
-            --gold-soft: #2a2a2e;
-            
             --pink-primary: #FF69B4;
             --pink-dark: #DB2777;
-            --pink-light: #4a1a2e;
-            --pink-soft: #2a1a2a;
-            --pink-pastel: #4a2a3a;
-            
             --shadow-sm: 0 2px 10px rgba(0,0,0,0.4);
-            --shadow-md: 0 5px 20px rgba(0,0,0,0.5);
-            --shadow-lg: 0 10px 30px rgba(219, 39, 119, 0.2);
             --shadow-pink: 0 10px 30px rgba(255, 105, 180, 0.2);
             --transition: all 0.3s ease;
         }
 
-        /* Base styles – dark only */
         * {
             margin: 0;
             padding: 0;
@@ -67,24 +54,9 @@
             z-index: -1;
         }
 
-        /* Typography */
         h1, h2, h3, h4, h5, h6 {
             font-weight: 600;
             color: var(--text-primary);
-        }
-
-        .text-gold {
-            background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .text-pink {
-            background: linear-gradient(135deg, var(--pink-dark), var(--pink-primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
         .text-gold-pink {
@@ -94,7 +66,6 @@
             background-clip: text;
         }
 
-        /* Scrollbar */
         ::-webkit-scrollbar { width: 12px; }
         ::-webkit-scrollbar-track { background: var(--bg-secondary); border-radius: 10px; }
         ::-webkit-scrollbar-thumb {
@@ -109,13 +80,10 @@
             padding: 20px;
         }
 
-        /* ----- DARK MODE TOGGLE – removed, only dark ----- */
-        /* keep the button hidden, but we keep the slot for compatibility */
         .dark-mode-toggle {
             display: none;
         }
 
-        /* ----- HEADER ----- */
         .header {
             text-align: center;
             padding: 60px 20px 40px;
@@ -150,7 +118,6 @@
             border-radius: 2px;
         }
 
-        /* ----- GAME SELECTOR ----- */
         .game-selector {
             display: flex;
             justify-content: center;
@@ -199,7 +166,6 @@
             background: none;
         }
 
-        /* ----- CONTROLS ----- */
         .controls {
             text-align: center;
             margin-bottom: 40px;
@@ -247,7 +213,6 @@
             margin-top: 15px;
         }
 
-        /* ----- CODE CARDS ----- */
         .codes-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -424,7 +389,6 @@
             opacity: 0.6;
         }
 
-        /* ----- STATS ----- */
         .stats {
             background: linear-gradient(135deg, rgba(255,105,180,0.15), rgba(212,175,55,0.15));
             border-radius: 20px;
@@ -444,7 +408,6 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* ----- LOADING / ERROR ----- */
         .loading-container {
             text-align: center;
             padding: 80px 20px;
@@ -511,7 +474,6 @@
             font-size: 1rem;
         }
 
-        /* ----- FOOTER ----- */
         .footer {
             background: linear-gradient(135deg, #2C2C2C, #1A1A1A);
             color: white;
@@ -532,21 +494,117 @@
 
         .footer-content {
             text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
 
-        .footer p {
-            color: #999;
-            margin: 0;
+        .footer-content p {
+            color: #ccc;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            line-height: 1.6;
         }
 
-        .footer i {
+        .footer-content .donate-text {
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .footer-content .donate-text i {
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
+            margin: 0 4px;
         }
 
-        /* ----- ANIMATIONS ----- */
+        .qr-wrapper {
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-top: 5px;
+        }
+
+        .qr-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        .qr-wrapper img {
+            max-width: 140px;
+            height: auto;
+            border-radius: 12px;
+            border: 2px solid rgba(255,105,180,0.3);
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .qr-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .qr-modal.active {
+            display: flex;
+        }
+
+        .qr-modal img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255,105,180,0.3);
+            border: 3px solid var(--pink-primary);
+            object-fit: contain;
+        }
+
+        .qr-modal .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: transform 0.2s;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .qr-modal .close-modal:hover {
+            transform: scale(1.2);
+            color: var(--pink-primary);
+        }
+
+        .gcash-account {
+            background: rgba(255,255,255,0.06);
+            padding: 8px 18px;
+            border-radius: 30px;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            color: var(--pink-primary);
+            border: 1px solid rgba(255,105,180,0.2);
+            margin: 6px 0 12px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -558,7 +616,6 @@
             }
         }
 
-        /* ----- RESPONSIVE ----- */
         @media (max-width: 992px) {
             .header h1 { font-size: 2.5rem; }
             .codes-grid { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); }
@@ -572,6 +629,10 @@
             .game-btn { padding: 8px 20px; font-size: 0.9rem; }
             .refresh-btn { padding: 12px 25px; }
             .codes-grid { grid-template-columns: 1fr; gap: 20px; }
+            .footer-content .donate-text { font-size: 0.95rem; }
+            .qr-wrapper img { max-width: 110px; }
+            .gcash-account { font-size: 0.9rem; padding: 6px 14px; }
+            .qr-modal .close-modal { top: 20px; right: 25px; font-size: 2rem; }
         }
 
         @media (max-width: 576px) {
@@ -593,11 +654,12 @@
                 flex-direction: column;
             }
             .rewards-list { font-size: 0.8rem; }
+            .qr-wrapper img { max-width: 90px; }
+            .gcash-account { font-size: 0.8rem; }
         }
     </style>
 </head>
 <body>
-    <!-- Dark mode toggle removed – always dark -->
     <div class="container">
         <div class="header">
             <div class="header-decoration"></div>
@@ -624,25 +686,44 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <p>Made with <i class="fas fa-heart"></i> for gamers • Codes auto-refresh every 5 minutes</p>
-                <p style="margin-top: 10px; font-size: 0.8rem;">Data provided by hoyo-codes.seria.moe</p>
+                <p class="donate-text">
+                    <i class="fas fa-heart"></i> If you like the project, consider donating to my GCash account 
+                    <span class="gcash-account">09994587250</span> 
+                    or scan my GCash QR code below.
+                </p>
+                <div class="qr-wrapper" onclick="openQrModal()">
+                    <img src="https://2i.cz/images/2026/08/10/image_2026-08-10_220936126.png" alt="GCash QR Code">
+                </div>
+                <p style="margin-top: 18px; font-size: 0.75rem; color: #777;">Codes auto-refresh every 5 minutes • Data via hoyo-codes.seria.moe</p>
             </div>
         </div>
     </footer>
+
+    <div id="qrModal" class="qr-modal" onclick="closeQrModal(event)">
+        <button class="close-modal" onclick="closeQrModal(event)">&times;</button>
+        <img src="https://2i.cz/images/2026/08/10/image_2026-08-10_220936126.png" alt="GCash QR Code Large">
+    </div>
 
     <script>
         let availableGames = [];
         let currentGame = 'genshin';
         let currentCodes = [];
 
-        // No dark mode toggle – always dark
+        function openQrModal() {
+            document.getElementById('qrModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
 
-        // Load available games
+        function closeQrModal(e) {
+            if (e && e.target !== e.currentTarget && e.target.tagName !== 'BUTTON') return;
+            document.getElementById('qrModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
         async function loadGames() {
             try {
                 const response = await fetch('/api/games');
                 availableGames = await response.json();
-                
                 const selector = document.getElementById('gameSelector');
                 selector.innerHTML = availableGames.map(game => `
                     <button class="game-btn ${game.id === currentGame ? 'active' : ''}" 
@@ -665,22 +746,18 @@
             return icons[gameId] || 'fa-gamepad';
         }
 
-        // Switch between games
         async function switchGame(gameId) {
             currentGame = gameId;
             currentCodes = [];
-            
             document.querySelectorAll('.game-btn').forEach(btn => {
                 btn.classList.remove('active');
                 if (btn.textContent.includes(availableGames.find(g => g.id === gameId)?.name || '')) {
                     btn.classList.add('active');
                 }
             });
-            
             await fetchCodes();
         }
 
-        // Fetch codes for current game
         async function fetchCodes() {
             const contentDiv = document.getElementById('content');
             contentDiv.innerHTML = `
@@ -689,11 +766,9 @@
                     <div class="loading-text">Fetching latest codes...</div>
                 </div>
             `;
-            
             try {
                 const response = await fetch(`/api/codes/${currentGame}`);
                 const data = await response.json();
-                
                 if (data.success && data.codes.length > 0) {
                     currentCodes = data.codes;
                     displayCodes(data);
@@ -734,12 +809,10 @@
         function displayCodes(gameData) {
             const contentDiv = document.getElementById('content');
             contentDiv.innerHTML = '';
-            
             gameData.codes.forEach((code, index) => {
                 const card = document.createElement('div');
                 card.className = 'code-card';
                 card.style.animationDelay = `${index * 0.05}s`;
-                
                 let rewardsHtml = '';
                 if (code.rewards && code.rewards.trim() !== '') {
                     let rewardText = code.rewards.replace(/;/g, '<br>');
@@ -761,9 +834,7 @@
                         </div>
                     `;
                 }
-                
                 const redeemUrl = getRedeemLink(code.code);
-                
                 card.innerHTML = `
                     <div class="card-header">
                         <div class="header-left">
@@ -791,7 +862,6 @@
                         <i class="fas fa-hashtag"></i> ID: ${code.id || 'N/A'}
                     </div>
                 `;
-                
                 contentDiv.appendChild(card);
             });
         }
@@ -833,18 +903,15 @@
             fetchCodes();
         }
 
-        // Initialize – no dark mode toggle
         async function init() {
             await loadGames();
             await fetchCodes();
-            
             setInterval(() => {
                 if (document.visibilityState === 'visible') {
                     fetchCodes();
                 }
             }, 5 * 60 * 1000);
         }
-        
         init();
     </script>
 </body>

@@ -1,32 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Codes · Dark Mode</title>
-    <link rel="icon" type="image/png" href="https://cdn2.steamgriddb.com/icon/5a1434df03dd6a92adda40a337914256/32/256x256.png">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hoyoverse GameCode</title>
+    <link rel="icon" type="image/png" href="https://cdn2.steamgriddb.com/icon_thumb/0988c6d30def617921d11ae29f52d75d.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
-        :root {
-            --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            --bg-secondary: #0f0f1a;
-            --text-primary: #E4E4E7;
-            --text-secondary: #A1A1AA;
-            --card-bg: #1E1E2E;
-            --border-color: #FF69B4;
-            --shadow: 0 5px 20px rgba(0,0,0,0.4);
-            --shadow-hover: 0 10px 30px rgba(255, 105, 180, 0.25);
-            --code-bg: linear-gradient(135deg, #2a2a3e, #1a1a2e);
-            --rewards-bg: #2a2a3e;
-            --gold-primary: #D4AF37;
-            --gold-dark: #B8860B;
-            --pink-primary: #FF69B4;
-            --pink-dark: #DB2777;
-            --shadow-sm: 0 2px 10px rgba(0,0,0,0.4);
-            --shadow-pink: 0 10px 30px rgba(255, 105, 180, 0.2);
-            --transition: all 0.3s ease;
-        }
 
         * {
             margin: 0;
@@ -34,12 +15,32 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --bg-secondary: #0f0f1a;
+            --text-primary: #E4E4E7;
+            --text-secondary: #A1A1AA;
+            --card-bg: #1E1E2E;
+            --border-color: #FF69B4;
+            --shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 10px 30px rgba(255, 105, 180, 0.25);
+            --rewards-bg: #2a2a3e;
+            --gold-primary: #D4AF37;
+            --gold-dark: #B8860B;
+            --pink-primary: #FF69B4;
+            --pink-dark: #DB2777;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
+            --shadow-pink: 0 10px 30px rgba(255, 105, 180, 0.2);
+            --transition: all 0.3s ease;
+        }
+
         body {
             font-family: 'Poppins', sans-serif;
             background: var(--bg-primary);
             color: var(--text-primary);
             min-height: 100vh;
-            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
         }
 
         body::before {
@@ -49,12 +50,17 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(circle at 20% 80%, rgba(255,105,180,0.08) 0%, transparent 50%);
+            background: radial-gradient(circle at 20% 80%, rgba(255, 105, 180, 0.08) 0%, transparent 50%);
             pointer-events: none;
             z-index: -1;
         }
 
-        h1, h2, h3, h4, h5, h6 {
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
             font-weight: 600;
             color: var(--text-primary);
         }
@@ -66,22 +72,25 @@
             background-clip: text;
         }
 
-        ::-webkit-scrollbar { width: 12px; }
-        ::-webkit-scrollbar-track { background: var(--bg-secondary); border-radius: 10px; }
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+        }
         ::-webkit-scrollbar-thumb {
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
             border-radius: 10px;
             border: 3px solid var(--bg-secondary);
         }
 
+        /* ----- main container ----- */
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 20px;
-        }
-
-        .dark-mode-toggle {
-            display: none;
+            padding: 20px 20px 0;
+            flex: 1 0 auto;
         }
 
         .header {
@@ -89,7 +98,6 @@
             padding: 60px 20px 40px;
             position: relative;
         }
-
         .header h1 {
             font-size: 3.5rem;
             font-weight: 700;
@@ -99,14 +107,12 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .header p {
             font-size: 1.2rem;
             color: var(--text-secondary);
             max-width: 600px;
             margin: 0 auto;
         }
-
         .header-decoration {
             position: absolute;
             top: 20px;
@@ -125,7 +131,6 @@
             margin-bottom: 40px;
             flex-wrap: wrap;
         }
-
         .game-btn {
             background: var(--card-bg);
             color: var(--text-primary);
@@ -139,7 +144,6 @@
             font-family: 'Poppins', sans-serif;
             box-shadow: var(--shadow-sm);
         }
-
         .game-btn i {
             margin-right: 8px;
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
@@ -147,20 +151,17 @@
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
         .game-btn:hover {
             transform: translateY(-3px);
             border-color: var(--pink-primary);
             box-shadow: var(--shadow-pink);
         }
-
         .game-btn.active {
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
             color: white;
             border-color: transparent;
-            box-shadow: 0 5px 15px rgba(255,105,180,0.3);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
         }
-
         .game-btn.active i {
             -webkit-text-fill-color: white;
             background: none;
@@ -170,7 +171,6 @@
             text-align: center;
             margin-bottom: 40px;
         }
-
         .refresh-btn {
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
             color: white;
@@ -181,11 +181,10 @@
             border-radius: 50px;
             cursor: pointer;
             transition: var(--transition);
-            box-shadow: 0 5px 15px rgba(255,105,180,0.3);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
             position: relative;
             overflow: hidden;
         }
-
         .refresh-btn::before {
             content: '';
             position: absolute;
@@ -193,19 +192,16 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
             transition: left 0.5s ease;
         }
-
         .refresh-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(255,105,180,0.4);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
         }
-
         .refresh-btn:hover::before {
             left: 100%;
         }
-
         .last-updated {
             text-align: center;
             color: var(--text-secondary);
@@ -219,13 +215,11 @@
             gap: 25px;
             margin-top: 20px;
         }
-
         @media (max-width: 992px) {
             .codes-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
-
         @media (max-width: 576px) {
             .codes-grid {
                 grid-template-columns: 1fr;
@@ -239,17 +233,14 @@
             box-shadow: var(--shadow);
             transition: var(--transition);
             border: 1px solid var(--border-color);
-            position: relative;
             animation: fadeInUp 0.5s ease-out;
         }
-
         .code-card:hover {
             transform: translateY(-10px);
             box-shadow: var(--shadow-hover);
         }
-
         .card-header {
-            background: linear-gradient(135deg, rgba(255,105,180,0.08), rgba(212,175,55,0.08));
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.08), rgba(212, 175, 55, 0.08));
             padding: 15px 20px;
             border-bottom: 2px solid var(--border-color);
             display: flex;
@@ -257,15 +248,22 @@
             justify-content: space-between;
             gap: 15px;
         }
-
-        .header-left { flex-shrink: 0; }
-        .header-center { flex: 1; text-align: center; }
-        .header-right { flex-shrink: 0; }
-
-        .game-icon { font-size: 2rem; line-height: 1; }
-
+        .header-left {
+            flex-shrink: 0;
+        }
+        .header-center {
+            flex: 1;
+            text-align: center;
+        }
+        .header-right {
+            flex-shrink: 0;
+        }
+        .game-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
         .code-value {
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.05);
             padding: 8px 15px;
             border-radius: 10px;
             font-family: 'Courier New', monospace;
@@ -275,7 +273,6 @@
             display: inline-block;
             margin: 0;
         }
-
         .code-value i {
             margin-right: 8px;
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
@@ -283,7 +280,6 @@
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
         .card-badge {
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
             color: white;
@@ -293,14 +289,13 @@
             font-weight: 600;
             white-space: nowrap;
         }
-
         .button-group {
             display: flex;
             gap: 10px;
             margin: 15px 20px;
         }
-
-        .copy-btn, .redeem-link {
+        .copy-btn,
+        .redeem-link {
             flex: 1;
             padding: 10px 15px;
             border-radius: 50px;
@@ -315,7 +310,6 @@
             gap: 8px;
             font-size: 0.9rem;
         }
-
         .copy-btn {
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
             color: white;
@@ -323,7 +317,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .copy-btn::before {
             content: '';
             position: absolute;
@@ -331,33 +324,28 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
             transition: left 0.5s ease;
         }
-
         .copy-btn:hover::before {
             left: 100%;
         }
-
         .copy-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255,105,180,0.3);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
         }
-
         .redeem-link {
             background: transparent;
             border: 2px solid var(--pink-primary);
             color: var(--pink-primary);
         }
-
         .redeem-link:hover {
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
             color: white;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255,105,180,0.3);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
             border-color: transparent;
         }
-
         .rewards {
             background: var(--rewards-bg);
             padding: 15px;
@@ -365,7 +353,6 @@
             margin: 0 20px 15px;
             border-left: 4px solid var(--pink-primary);
         }
-
         .rewards-title {
             font-weight: 700;
             color: var(--pink-primary);
@@ -374,13 +361,11 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
         .rewards-list {
             color: var(--text-secondary);
             font-size: 0.9rem;
             line-height: 1.5;
         }
-
         .code-id {
             color: var(--text-secondary);
             font-size: 0.7rem;
@@ -390,7 +375,7 @@
         }
 
         .stats {
-            background: linear-gradient(135deg, rgba(255,105,180,0.15), rgba(212,175,55,0.15));
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.15), rgba(212, 175, 55, 0.15));
             border-radius: 20px;
             padding: 20px;
             margin-top: 40px;
@@ -399,7 +384,6 @@
             font-weight: 500;
             box-shadow: var(--shadow-sm);
         }
-
         .stats i {
             margin: 0 5px;
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
@@ -412,7 +396,6 @@
             text-align: center;
             padding: 80px 20px;
         }
-
         .loading-spinner {
             width: 60px;
             height: 60px;
@@ -423,11 +406,11 @@
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
-
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
-
         .loading-text {
             color: var(--text-secondary);
             font-size: 1.1rem;
@@ -440,7 +423,6 @@
             border-radius: 20px;
             border: 2px dashed var(--border-color);
         }
-
         .no-codes i {
             font-size: 4rem;
             background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
@@ -449,7 +431,6 @@
             -webkit-text-fill-color: transparent;
             margin-bottom: 20px;
         }
-
         .no-codes p {
             color: var(--text-secondary);
             font-size: 1.1rem;
@@ -462,147 +443,14 @@
             border-radius: 20px;
             border-left: 5px solid #dc3545;
         }
-
         .error i {
             font-size: 3rem;
             color: #dc3545;
             margin-bottom: 15px;
         }
-
         .error p {
             color: var(--text-secondary);
             font-size: 1rem;
-        }
-
-        .footer {
-            background: linear-gradient(135deg, #2C2C2C, #1A1A1A);
-            color: white;
-            padding: 40px 0 20px;
-            margin-top: 60px;
-            position: relative;
-        }
-
-        .footer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--pink-primary), var(--gold-primary), var(--pink-primary));
-        }
-
-        .footer-content {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .footer-content p {
-            color: #ccc;
-            margin-bottom: 12px;
-            font-size: 1rem;
-            line-height: 1.6;
-        }
-
-        .footer-content .donate-text {
-            color: #fff;
-            font-weight: 500;
-            margin-bottom: 15px;
-        }
-
-        .footer-content .donate-text i {
-            background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin: 0 4px;
-        }
-
-        .qr-wrapper {
-            display: inline-block;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            margin-top: 5px;
-        }
-
-        .qr-wrapper:hover {
-            transform: scale(1.02);
-        }
-
-        .qr-wrapper img {
-            max-width: 140px;
-            height: auto;
-            border-radius: 12px;
-            border: 2px solid rgba(255,105,180,0.3);
-            transition: all 0.3s ease;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .qr-modal {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.85);
-            justify-content: center;
-            align-items: center;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .qr-modal.active {
-            display: flex;
-        }
-
-        .qr-modal img {
-            max-width: 90vw;
-            max-height: 90vh;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(255,105,180,0.3);
-            border: 3px solid var(--pink-primary);
-            object-fit: contain;
-        }
-
-        .qr-modal .close-modal {
-            position: absolute;
-            top: 30px;
-            right: 40px;
-            color: #fff;
-            font-size: 2.5rem;
-            font-weight: 300;
-            cursor: pointer;
-            transition: transform 0.2s;
-            background: none;
-            border: none;
-            line-height: 1;
-        }
-
-        .qr-modal .close-modal:hover {
-            transform: scale(1.2);
-            color: var(--pink-primary);
-        }
-
-        .gcash-account {
-            background: rgba(255,255,255,0.06);
-            padding: 8px 18px;
-            border-radius: 30px;
-            display: inline-block;
-            font-family: 'Courier New', monospace;
-            font-size: 1.05rem;
-            letter-spacing: 0.5px;
-            color: var(--pink-primary);
-            border: 1px solid rgba(255,105,180,0.2);
-            margin: 6px 0 12px;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
         }
 
         @keyframes fadeInUp {
@@ -616,35 +464,227 @@
             }
         }
 
+        /* ========== FOOTER — CENTERED, TWO LINES ========== */
+        .footer {
+            background: #14141f;
+            color: #c5c5d0;
+            padding: 18px 20px;
+            margin-top: 50px;
+            border-top: 2px solid rgba(255, 105, 180, 0.15);
+            flex-shrink: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* line 1: donate text + number + QR */
+        .footer-line-1 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            font-size: 0.95rem;
+            color: #d1d1dc;
+        }
+
+        .footer-line-1 .heart {
+            color: #ff69b4;
+        }
+
+        .gcash-account {
+            background: rgba(255, 105, 180, 0.12);
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ff69b4;
+            border: 1px solid rgba(255, 105, 180, 0.2);
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .gcash-account:hover {
+            background: rgba(255, 105, 180, 0.2);
+            border-color: #ff69b4;
+        }
+
+        .qr-wrapper {
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            line-height: 0;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 3px;
+            border: 1px solid rgba(255, 105, 180, 0.15);
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+        .qr-wrapper:hover {
+            transform: scale(1.05);
+            border-color: rgba(255, 105, 180, 0.4);
+            box-shadow: 0 0 16px rgba(255, 105, 180, 0.1);
+        }
+        .qr-wrapper img {
+            max-width: 38px;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .footer-line-1 .or-text {
+            color: #888;
+            font-weight: 300;
+        }
+
+        /* line 2: auto-refresh */
+        .footer-line-2 {
+            font-size: 0.7rem;
+            color: #777;
+            letter-spacing: 0.3px;
+        }
+        .footer-line-2 i {
+            margin-right: 4px;
+            color: #ff69b4;
+            opacity: 0.7;
+        }
+
+        /* ----- QR Modal ----- */
+        .qr-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.25s ease;
+        }
+        .qr-modal.active {
+            display: flex;
+        }
+        .qr-modal img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            border: 3px solid var(--pink-primary);
+            object-fit: contain;
+        }
+        .qr-modal .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: 0.2s;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+        .qr-modal .close-modal:hover {
+            transform: scale(1.2);
+            color: var(--pink-primary);
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ----- responsive ----- */
         @media (max-width: 992px) {
-            .header h1 { font-size: 2.5rem; }
-            .codes-grid { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); }
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            .codes-grid {
+                grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            }
         }
 
         @media (max-width: 768px) {
-            .container { padding: 15px; }
-            .header { padding: 40px 15px 30px; }
-            .header h1 { font-size: 2rem; }
-            .header p { font-size: 1rem; }
-            .game-btn { padding: 8px 20px; font-size: 0.9rem; }
-            .refresh-btn { padding: 12px 25px; }
-            .codes-grid { grid-template-columns: 1fr; gap: 20px; }
-            .footer-content .donate-text { font-size: 0.95rem; }
-            .qr-wrapper img { max-width: 110px; }
-            .gcash-account { font-size: 0.9rem; padding: 6px 14px; }
-            .qr-modal .close-modal { top: 20px; right: 25px; font-size: 2rem; }
+            .container {
+                padding: 15px 15px 0;
+            }
+            .header {
+                padding: 40px 15px 30px;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .header p {
+                font-size: 1rem;
+            }
+            .game-btn {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+            .refresh-btn {
+                padding: 12px 25px;
+            }
+            .codes-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer {
+                padding: 14px 16px;
+            }
+            .footer-line-1 {
+                font-size: 0.85rem;
+                gap: 4px 10px;
+            }
+            .gcash-account {
+                font-size: 0.8rem;
+                padding: 2px 12px;
+            }
+            .qr-wrapper img {
+                max-width: 34px;
+            }
+            .footer-line-2 {
+                font-size: 0.65rem;
+            }
         }
 
         @media (max-width: 576px) {
-            .header h1 { font-size: 1.8rem; }
-            .game-selector { gap: 10px; }
-            .game-btn { padding: 6px 15px; font-size: 0.8rem; }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .game-selector {
+                gap: 10px;
+            }
+            .game-btn {
+                padding: 6px 15px;
+                font-size: 0.8rem;
+            }
             .card-header {
                 flex-direction: column;
                 text-align: center;
                 gap: 10px;
             }
-            .header-center { width: 100%; }
+            .header-center {
+                width: 100%;
+            }
             .code-value {
                 width: 100%;
                 font-size: 0.85rem;
@@ -653,9 +693,30 @@
             .button-group {
                 flex-direction: column;
             }
-            .rewards-list { font-size: 0.8rem; }
-            .qr-wrapper img { max-width: 90px; }
-            .gcash-account { font-size: 0.8rem; }
+            .rewards-list {
+                font-size: 0.8rem;
+            }
+
+            .footer {
+                padding: 12px 10px;
+            }
+            .footer-line-1 {
+                font-size: 0.78rem;
+                gap: 3px 8px;
+            }
+            .gcash-account {
+                font-size: 0.7rem;
+                padding: 1px 10px;
+            }
+            .qr-wrapper img {
+                max-width: 30px;
+            }
+            .footer-line-2 {
+                font-size: 0.6rem;
+            }
+            .footer-line-1 .or-text {
+                display: inline;
+            }
         }
     </style>
 </head>
@@ -664,7 +725,7 @@
         <div class="header">
             <div class="header-decoration"></div>
             <h1>
-                <i class="fas fa-gift"></i> 
+                <i class="fas fa-gift"></i>
                 <span class="text-gold-pink">Game Redeem Codes</span>
             </h1>
             <p>Latest redeem codes for Genshin Impact and other games • Updated automatically</p>
@@ -683,25 +744,30 @@
         <div id="stats" class="stats"></div>
     </div>
 
+    <!-- FOOTER — centered, two lines -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p class="donate-text">
-                    <i class="fas fa-heart"></i> If you like the project, consider donating to my GCash account 
-                    <span class="gcash-account">09994587250</span> 
-                    or scan my GCash QR code below.
-                </p>
+        <div class="footer-inner">
+            <!-- Line 1 -->
+            <div class="footer-line-1">
+                <span class="heart"><i class="fas fa-heart"></i></span>
+                <span>Like the project? Donate to my gcash account</span>
+                <span class="Gcash-account">09994587250</span>
+                <span>or scan</span>
                 <div class="qr-wrapper" onclick="openQrModal()">
-                    <img src="https://2i.cz/images/2026/08/10/image_2026-08-10_220936126.png" alt="GCash QR Code">
+                    <img src="https://2i.cz/images/2026/08/10/image_2026-08-10_220936126.png" alt="GCash QR" />
                 </div>
-                <p style="margin-top: 18px; font-size: 0.75rem; color: #777;">Codes auto-refresh every 5 minutes • Data via hoyo-codes.seria.moe</p>
+            </div>
+            <!-- Line 2 -->
+            <div class="footer-line-2">
+                <i class="fas fa-sync-alt fa-xs"></i> Auto-refresh 5min · via hoyo-codes
             </div>
         </div>
     </footer>
 
+    <!-- QR Modal -->
     <div id="qrModal" class="qr-modal" onclick="closeQrModal(event)">
         <button class="close-modal" onclick="closeQrModal(event)">&times;</button>
-        <img src="https://2i.cz/images/2026/08/10/image_2026-08-10_220936126.png" alt="GCash QR Code Large">
+        <img src="https://2i.cz/images/2026/08/10/image_2026-08-10_220936126.png" alt="GCash QR Code Large" />
     </div>
 
     <script>
@@ -726,11 +792,11 @@
                 availableGames = await response.json();
                 const selector = document.getElementById('gameSelector');
                 selector.innerHTML = availableGames.map(game => `
-                    <button class="game-btn ${game.id === currentGame ? 'active' : ''}" 
-                            onclick="switchGame('${game.id}')">
-                        <i class="fas ${getGameIcon(game.id)}"></i> ${game.name}
-                    </button>
-                `).join('');
+                        <button class="game-btn ${game.id === currentGame ? 'active' : ''}" 
+                                onclick="switchGame('${game.id}')">
+                            <i class="fas ${getGameIcon(game.id)}"></i> ${game.name}
+                        </button>
+                    `).join('');
             } catch (error) {
                 console.error('Error loading games:', error);
             }
@@ -761,11 +827,11 @@
         async function fetchCodes() {
             const contentDiv = document.getElementById('content');
             contentDiv.innerHTML = `
-                <div class="loading-container">
-                    <div class="loading-spinner"></div>
-                    <div class="loading-text">Fetching latest codes...</div>
-                </div>
-            `;
+                    <div class="loading-container">
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text">Fetching latest codes...</div>
+                    </div>
+                `;
             try {
                 const response = await fetch(`/api/codes/${currentGame}`);
                 const data = await response.json();
@@ -776,28 +842,28 @@
                     updateStats(data.totalCount, data.gameName, data.icon);
                 } else if (data.codes && data.codes.length === 0) {
                     contentDiv.innerHTML = `
-                        <div class="no-codes">
-                            <i class="fas fa-ticket-alt"></i>
-                            <p>No active codes found for ${data.gameName || currentGame}</p>
-                            <p style="font-size: 0.9rem;">Check back later for new codes!</p>
-                        </div>
-                    `;
+                            <div class="no-codes">
+                                <i class="fas fa-ticket-alt"></i>
+                                <p>No active codes found for ${data.gameName || currentGame}</p>
+                                <p style="font-size: 0.9rem;">Check back later for new codes!</p>
+                            </div>
+                        `;
                     updateStats(0, data.gameName || currentGame, '');
                 } else {
                     contentDiv.innerHTML = `
-                        <div class="error">
-                            <i class="fas fa-exclamation-triangle"></i>
-                            <p>${data.error || 'Failed to load codes. Please try again later.'}</p>
-                        </div>
-                    `;
+                            <div class="error">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <p>${data.error || 'Failed to load codes. Please try again later.'}</p>
+                            </div>
+                        `;
                 }
             } catch (error) {
                 contentDiv.innerHTML = `
-                    <div class="error">
-                        <i class="fas fa-wifi"></i>
-                        <p>Connection error. Please check your internet and try again.</p>
-                    </div>
-                `;
+                        <div class="error">
+                            <i class="fas fa-wifi"></i>
+                            <p>Connection error. Please check your internet and try again.</p>
+                        </div>
+                    `;
                 console.error('Error:', error);
             }
         }
@@ -817,51 +883,51 @@
                 if (code.rewards && code.rewards.trim() !== '') {
                     let rewardText = code.rewards.replace(/;/g, '<br>');
                     rewardsHtml = `
-                        <div class="rewards">
-                            <div class="rewards-title">
-                                <i class="fas fa-star"></i> Rewards:
+                            <div class="rewards">
+                                <div class="rewards-title">
+                                    <i class="fas fa-star"></i> Rewards:
+                                </div>
+                                <div class="rewards-list">${rewardText}</div>
                             </div>
-                            <div class="rewards-list">${rewardText}</div>
-                        </div>
-                    `;
+                        `;
                 } else {
                     rewardsHtml = `
-                        <div class="rewards">
-                            <div class="rewards-title">
-                                <i class="fas fa-gift"></i> Rewards:
+                            <div class="rewards">
+                                <div class="rewards-title">
+                                    <i class="fas fa-gift"></i> Rewards:
+                                </div>
+                                <div class="rewards-list">Not specified</div>
                             </div>
-                            <div class="rewards-list">Not specified</div>
-                        </div>
-                    `;
+                        `;
                 }
                 const redeemUrl = getRedeemLink(code.code);
                 card.innerHTML = `
-                    <div class="card-header">
-                        <div class="header-left">
-                            <div class="game-icon">${gameData.icon || '🎮'}</div>
-                        </div>
-                        <div class="header-center">
-                            <div class="code-value">
-                                <i class="fas fa-code"></i> ${code.code}
+                        <div class="card-header">
+                            <div class="header-left">
+                                <div class="game-icon">${gameData.icon || '🎮'}</div>
+                            </div>
+                            <div class="header-center">
+                                <div class="code-value">
+                                    <i class="fas fa-code"></i> ${code.code}
+                                </div>
+                            </div>
+                            <div class="header-right">
+                                <div class="card-badge">ACTIVE</div>
                             </div>
                         </div>
-                        <div class="header-right">
-                            <div class="card-badge">ACTIVE</div>
+                        <div class="button-group">
+                            <button class="copy-btn" onclick="copyCode('${code.code}', this)">
+                                <i class="fas fa-copy"></i> Copy Code
+                            </button>
+                            <a class="redeem-link" href="${redeemUrl}" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Redeem Code
+                            </a>
                         </div>
-                    </div>
-                    <div class="button-group">
-                        <button class="copy-btn" onclick="copyCode('${code.code}', this)">
-                            <i class="fas fa-copy"></i> Copy Code
-                        </button>
-                        <a class="redeem-link" href="${redeemUrl}" target="_blank">
-                            <i class="fas fa-external-link-alt"></i> Redeem Code
-                        </a>
-                    </div>
-                    ${rewardsHtml}
-                    <div class="code-id">
-                        <i class="fas fa-hashtag"></i> ID: ${code.id || 'N/A'}
-                    </div>
-                `;
+                        ${rewardsHtml}
+                        <div class="code-id">
+                            <i class="fas fa-hashtag"></i> ID: ${code.id || 'N/A'}
+                        </div>
+                    `;
                 contentDiv.appendChild(card);
             });
         }
@@ -884,19 +950,19 @@
                 const date = new Date(timestamp);
                 const formattedDate = date.toLocaleString();
                 document.getElementById('lastUpdated').innerHTML = `
-                    <i class="fas fa-clock"></i> Last updated: ${formattedDate}
-                `;
+                        <i class="fas fa-clock"></i> Last updated: ${formattedDate}
+                    `;
             }
         }
 
         function updateStats(count, gameName, icon) {
             const statsDiv = document.getElementById('stats');
             statsDiv.innerHTML = `
-                <i class="${icon === '🎮' ? 'fas fa-gamepad' : 'fas fa-trophy'}"></i>
-                ${gameName} • ${count} active ${count === 1 ? 'code' : 'codes'}
-                &nbsp;&nbsp;<i class="fas fa-mouse-pointer"></i>
-                Click copy or redeem directly!
-            `;
+                    <i class="${icon === '🎮' ? 'fas fa-gamepad' : 'fas fa-trophy'}"></i>
+                    ${gameName} • ${count} active ${count === 1 ? 'code' : 'codes'}
+                    &nbsp;&nbsp;<i class="fas fa-mouse-pointer"></i>
+                    Click copy or redeem directly!
+                `;
         }
 
         function refreshCurrentGame() {

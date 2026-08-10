@@ -3,7 +3,7 @@ const GAMES_CONFIG = {
     genshin: {
         name: "Genshin Impact",
         apiUrl: "https://hoyo-codes.seria.moe/codes?game=genshin",
-        icon: "1",
+        icon: "🎮",
         color: "#667eea",
         enabled: true,
         rewardFormatter: (rewards) => {
